@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: livedemo-v5-dev
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/persistentns/livedemo-v5
+    targetRevision: main
+    path: deploy
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: livedemo-v5-dev
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
